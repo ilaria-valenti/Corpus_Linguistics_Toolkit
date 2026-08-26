@@ -141,7 +141,7 @@ The project is organized into separate Python modules, each responsible for a sp
 
 The main components are:
 
-1. main.py is the entry point of the application. It provides the command-line interface and coordinates the different components of the system.
+#### 1. main.py is the entry point of the application. It provides the command-line interface and coordinates the different components of the system.
 
 It is responsible for:
 
@@ -152,11 +152,11 @@ handling user input;
 calling the appropriate search and analysis functions;
 updating the processed corpus after re-scraping or re-processing.
 
-2. Scraper.py is responsible for corpus collection.
+#### 2. Scraper.py is responsible for corpus collection.
 
 It reads the URLs from urls.txt, downloads the corresponding webpages, parses their HTML structure using BeautifulSoup, extracts the relevant text and metadata, and stores the collected data in corpus_and_metadata.json.
 
-3. processing.py implements the preprocessing pipeline.
+#### 3. processing.py implements the preprocessing pipeline.
 
 It provides functions for:
 
@@ -170,7 +170,7 @@ collecting all tokens from the corpus.
 
 The results of the processing stage are stored in info_processed_corpora.json
 
-4. corpus_search.py contains the corpus search functionality.
+#### 4. corpus_search.py contains the corpus search functionality.
 
 It implements:
 
@@ -181,8 +181,7 @@ metadata-based search.
 
 Search results are returned together with the relevant metadata and, where appropriate, the matching sentences or annotations.
 
-5. data_analysis.py contains the corpus analysis and linguistic analysis
-functions.
+#### 5. data_analysis.py contains the corpus analysis and linguistic analysis functions.
 
 It implements:
 
@@ -494,7 +493,8 @@ Document: I panini al latte di Martina e un anno di blog
  Al momento della creazione di questo zibaldone, avevo salvato il file con il nome della primissima ricetta inserita: sapete come succede con word, vero?
  Avevo fatto così, e il documento, cioè il mio zibaldone di ricette aveva preso il titolo di “Panettini al latte e miele”, la primissima ricetta salvata in quel file.
  Quel documento, quel file di ricette intitolato Panettini al latte e miele di cui vi ho appena raccontato, e che conservo ancora nei miei backup, ha una data di creazione che sono andata a spulciare qualche giorno fa e che quando l’ho vista mi ha proprio fatto sorridere: 8 luglio 2007.
-================
+
+================*
 
 Document: Insalata di indivia e carote con vinaigrette di zaatar e limone
  Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata di indivia e carote con vinaigrette di zaatar e limone oggi prende il via su questi schermi una nuova rassegna di ricette.
@@ -502,7 +502,8 @@ Document: Insalata di indivia e carote con vinaigrette di zaatar e limone
  Avevo estrapolato una quiche lorraine e una torta al limone da un libro che mi è rimasto nel cuore, e avevo recensito con appassionato interesse il famoso Spaghetti all’assassina della Genisi, così appassionato che avevo scovato un refuso nel libro che l’autrice poi aveva corretto 🙆‍♀️ e che mi aveva per un po’ messo addosso (no, non il refuso, l’appassionato interesse) una voglia irrefrenabile di darmi all’editoria.
  La mia amata, indifesa suocera, affetta da Alzheimer e quasi completamente sorda, non capiva più le trasmissioni televisive di nessun tipo e genere, perciò già da tempo era venuta meno, per noi e per lei, quella funzione di intrattenimento che la televisione aveva avuto negli anni precedenti il suo crollo.
  Questi romatichelli – e sono tantissimi, un filone molto più prolifico e diffuso di quanto possa sembrare – si suddividono in sotto-generi (si dice così?).
-================
+
+================*
 
 Document: Hummus di ceci e carote
  Lo dico spesso ma è la verità, sono proprio felice di partecipare ogni settimana a questa rubrica culinaria perché mi sprona a cucinare, e scrivere, ricette che mai avrei pensato di cucinare, oppure ricette che pur frullandomi in testa per anni mai mi decido a provare, se non… su istigazione!
@@ -510,7 +511,8 @@ Document: Hummus di ceci e carote
  Prima di passare alla ricetta vi lascio una piccola precisazione sulla tahina, ingrediente indispensabile dell’hummus, di qualsiasi tipo.
  La tahina può essere acquistata già pronta oppure può essere fatta in casa (opzione che vi consiglio perché quella confezionata è – in ottica iposodica – troppo saporita).
  È un’operazione molto semplice, occorrono solo pochi minuti.
-================
+
+================*
 
 ....
 
@@ -680,11 +682,13 @@ The N-gram analysis menu provides:
 ##### Example of bigram analysis:
 
 BIGRAM ANALYSIS
-senza sale: 179
-sale aggiunto: 111
-d autore: 103
-contenuto blog: 102
+
+senza sale: 179,
+sale aggiunto: 111,
+d autore: 103,
+contenuto blog: 102,
 catia cucina: 100
+
 
 The most frequent bigrams can also be displayed using a bar chart.
 
@@ -744,14 +748,17 @@ Concordance
 Enter a word: uova
 
 Displaying 8 of 8 matches:
+
+```text
 a colazione salata prim ordine altro uova bacon indirizzo email pubblicato cam
 sa senape claudia torta salata tonno uova daniela insalata spinaci rucola feta
- lievitato arricchito burro zucchero uova quindi pratica pan brioche suddiviso
+lievitato arricchito burro zucchero uova quindi pratica pan brioche suddiviso
 arina teglia circa usata ricetta tre uova tirare pasta sottilmente mano macchi
- occorre solitamente persone impasto uova consiglio focalizzarvi pesi precisi 
+occorre solitamente persone impasto uova consiglio focalizzarvi pesi precisi
 zionalmente credo venga usata frolla uova burro parità farina pasta frolla cla
 tti veloci magari leggeri cioè senza uova senza burro molto bene trovata domen
 a quando preferisco farla così senza uova servire dopo circa mezzora riposo fr
+```
 
 ##### 3. KWIC
 
@@ -764,8 +771,12 @@ KWIC
 Enter a word: uova
 
 KWIC results for 'uova':
+
+```
 colazione salata prim ordine altro | uova | bacon indirizzo email pubblicato
+
 senape claudia torta salata tonno | uova | daniela insalata spinaci rucola
+```
 
 The default context window contains five tokens on each side of the keyword.
 
@@ -775,33 +786,35 @@ The linguistic annotation function uses a POS-tagging and linguistic annotation 
 
 The generated annotations include:
 
-token;
-lemma;
-POS;
-tag;
-morphology.
+- token;
+- lemma;
+- POS;
+- tag;
+- morphology.
 
 To keep the command-line output readable, only the first 30 annotations are displayed, while the total number of annotations is also reported.
 
 Example:
+
 processing...
+
 Total annotations: 100543
 
 First 30 annotations:
 
-TOKEN       LEMMA        POS    TAG   MORPH
-
-Catia       catia        NOUN   S     Gender=Fem|Number=Sing
-in          in           ADP    E
-cucina      cucina       NOUN   S     Gender=Fem|Number=Sing
-ricette     ricetto      ADJ    A     Gender=Fem|Number=Plur
-senza       senza        ADP    E
-sale        sale         NOUN   S     Gender=Masc|Number=Sing
-aggiunto    aggiungere   VERB   V     Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part
-Oggi        oggi         ADV    B
-non         non          ADV    BN    PronType=Neg
-vi          vi           PRON   PC    Clitic=Yes|Number=Plur|Person=2|PronType=Prs
-parlerò     parlare      VERB   V     Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin
+| TOKEN | LEMMA | POS | TAG | MORPH |
+|---|---|---|---|---|
+| Catia | catia | NOUN | S | Gender=Fem\|Number=Sing |
+| in | in | ADP | E | |
+| cucina | cucina | NOUN | S | Gender=Fem\|Number=Sing |
+| ricette | ricetto | ADJ | A | Gender=Fem\|Number=Plur |
+| senza | senza | ADP | E | |
+| sale | sale | NOUN | S | Gender=Masc\|Number=Sing |
+| aggiunto | aggiungere | VERB | V | Gender=Masc\|Number=Sing\|Tense=Past\|VerbForm=Part |
+| Oggi | oggi | ADV | B | |
+| non | non | ADV | BN | PronType=Neg |
+| vi | vi | PRON | PC | Clitic=Yes\|Number=Plur\|Person=2\|PronType=Prs |
+| parlerò | parlare | VERB | V | Mood=Ind\|Number=Sing\|Person=1\|Tense=Fut\|VerbForm=Fin |
 
 
 ## GitHub Repository
