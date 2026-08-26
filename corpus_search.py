@@ -7,17 +7,17 @@ def keyword_search(query, info_processed_corpora):
     query = query.lower()
 
     for corpus in info_processed_corpora:
-        #only print the sentence containing the keyword, with the metadata related to
+        #only print the sentence containing the keyword, with the metadata related to it
         matching_sentences = []
 
         #\b marks the boundary, so that only complete words are found
         for sentence in corpus["sentences"]:
+            #handles special characters as literal 
             if re.search(r'\b' + re.escape(query) + r'\b', sentence, re.IGNORECASE):
                 matching_sentences.append(sentence)
 
         # Search on the list of words in the corpora cleaned (punctuations and stopwords are not a keyword)
         if matching_sentences:
-
             results.append({
                 "metadata": corpus["metadata"],
                 "sentences": matching_sentences
@@ -28,16 +28,19 @@ def highlight_keyword(sentence, keyword):
 
     # Find the keyword as a complete word and make it bold
     return re.sub(
+        #pattern to find
         rf"\b({re.escape(keyword)})\b",
+        #substitute the word with the highlighted version of it 
         r"\033[1m\1\033[0m",
         sentence,
         flags=re.IGNORECASE
     )
 
 def metadata_search(info_processed_corpora):
-# Only certain metadata are allowed for searching
+# Only certain metadata are allowed for searching, but this can be expanded
     allowed_metadata = ["title", "source", "author", "year", "genre", "license"]
 
+    #goes on until the right input is chosen
     while True:
         metadata_type = input(
             "Metadata to search (title, source, author, year, genre, license): "
@@ -54,10 +57,12 @@ def metadata_search(info_processed_corpora):
 
     for corpus in info_processed_corpora:
 
+        #gets the type of metadata chosen by the user
         metadata_value = str(
             corpus["metadata"].get(metadata_type, "")
         ).lower()
 
+        #now it looks at the value (es. year: 2023)
         if value == metadata_value:
 
             results.append({
@@ -85,7 +90,7 @@ def pattern_search(parameter, info_processed_corpora):
         if matching_sentences:
             results.append({
                 "metadata": corpus["metadata"],
-                "sentences": matching_sentences
+                "sentences": matching_sentences[:5]
             })
     return results
 
@@ -94,8 +99,10 @@ def annotation_search(annotation, annotationType, info_processed_corpora):
     results = []
     
     for corpus in info_processed_corpora:
+        #calls the function to perform the analysis
         analysis = linguistic_annotation(corpus["cleaned_text"])
         for element in analysis:
+            #if the element found in the corpus is equal to the one we are searching, append results
             if element[annotationType] == annotation:
                 results.append({
                     "metadata": corpus["metadata"],

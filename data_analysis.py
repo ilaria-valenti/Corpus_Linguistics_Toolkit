@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import numpy as np
 from nltk import FreqDist, Text
 from nltk.util import ngrams
 import spacy
@@ -154,39 +155,55 @@ def trigram_analysis(tokens):
 def collocation_analysis(query_1, query_2, filtered_corpus):
 
     finder = BigramCollocationFinder.from_words(filtered_corpus)
-    bigram_measures = BigramAssocMeasures()
 
-    # Association measures
-    pmi = finder.score_ngram(
-        bigram_measures.pmi,
-        query_1,
-        query_2
-    )
+    # Generate all consecutive word pairs
+    bigram_list = list(ngrams(filtered_corpus, 2))
+    
+    # Count individual words
+    word_freq = FreqDist(filtered_corpus)
 
-    t_score = finder.score_ngram(
-        bigram_measures.student_t,
-        query_1,
-        query_2
-    )
+    # Total number of bigrams
+    N = len(bigram_list)
 
-    dice = finder.score_ngram(
-        bigram_measures.dice,
-        query_1,
-        query_2
-    )
+    # Frequency of the individual words
+    fx = word_freq[query_1]
+    fy = word_freq[query_2]
 
+    # Frequency of the queried bigram
+    O = finder.ngram_fd[(query_1, query_2)]
+
+    # Check if the words occur in the corpus
+    if fx == 0 or fy == 0:
+        print("\nOne or both words do not occur in the corpus.")
+        return
+
+    # Check if the bigram occurs in the corpus
+    if O == 0:
+        print(f"\nThe bigram '{query_1} {query_2}' does not occur in the corpus.")
+        return
+
+    # PMI
+    MI = np.log2((O * N) / (fx * fy))
+
+    # T-score
+    E = (fx * fy) / N
+    t_score = (O - E) / np.sqrt(O)
+
+    # Dice coefficient
+    dice = (2 * O) / (fx + fy)
+
+    # Log-likelihood
     log_likelihood = finder.score_ngram(
-        bigram_measures.likelihood_ratio,
+        BigramAssocMeasures.likelihood_ratio,
         query_1,
         query_2
     )
 
     print("\nAssociation scores:")
-    print(f"PMI: {pmi}")
+    print(f"PMI: {MI}")
     print(f"t-score: {t_score}")
     print(f"Dice coefficient: {dice}")
     print(f"Log-likelihood: {log_likelihood}")
-
 
 def TTR_analysis(tokens):
     types = set(tokens)

@@ -129,7 +129,7 @@ def main():
                                     print(f"\nDocument: {result['metadata']['title']}")
 
                                     for sentence in result["sentences"]:
-                                        print(f"  {sentence}")
+                                        print(f" {sentence}")
 
                                     print("================")
 
@@ -342,7 +342,7 @@ def main():
 
                             annotations = []
 
-                            # Get annotations from all corpora
+                            # Get annotations from all corpora using linguistic_annotation function
                             for element in info_processed_corpora:
                                 corpus_annotations = linguistic_annotation(element["cleaned_text"])
                                 annotations.extend(corpus_annotations)
@@ -354,7 +354,7 @@ def main():
                                 # Only display the first 30 annotations to keep the output readable
                                 print("\nFirst 30 annotations:\n")
 
-                                # Print the column headers
+                                # Print the column headers (all aligned to the left with 20 spaces between them)
                                 print(f"{'TOKEN':<20} {'LEMMA':<20} {'POS':<10} {'TAG':<10} {'MORPH'}")
                                 print("==================")
 
@@ -369,7 +369,7 @@ def main():
                                     )
 
                                 print("=======================")
-                                print(f"Showing first {min(30, len(annotations))} annotations.")
+                                print(f"Showing first { len(annotations[:30])} annotations.")
                         case _:
                             print("Invalid option.")
             case _:
