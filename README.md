@@ -92,34 +92,34 @@ The raw corpus is processed using NLTK. The preprocessing pipeline consists of t
 
 #### 1. Text cleaning
 
-    The text is cleaned by:
+The text is cleaned by:
 
-    removing unnecessary whitespace;
-    removing repeated new lines;
-    removing HTML tags;
-    removing URLs.
+removing unnecessary whitespace;
+removing repeated new lines;
+removing HTML tags;
+removing URLs.
 
 #### 2. Sentence segmentation
 
-    The cleaned text is divided into individual sentences using NLTK's
-    sentence tokenizer.
+The cleaned text is divided into individual sentences using NLTK's
+sentence tokenizer.
 
 #### 3. Tokenization
 
-    The cleaned text is divided into individual tokens using NLTK's word
-    tokenizer.
+The cleaned text is divided into individual tokens using NLTK's word
+tokenizer.
 
 #### 4. Punctuation filtering
 
-    Tokens that are not alphabetic are removed from the filtered corpus.
-    This removes punctuation and other non-word elements from the data used   for frequency-based analyses.
+Tokens that are not alphabetic are removed from the filtered corpus.
+This removes punctuation and other non-word elements from the data used   for frequency-based analyses.
 
 #### 5. Stop-word removal
 
-    Italian stop words are removed using NLTK's Italian stop-word list.
+Italian stop words are removed using NLTK's Italian stop-word list.
 
-    The stop words encountered during processing are stored in
-    Stop_words.json.
+The stop words encountered during processing are stored in
+Stop_words.json.
 
 For each document, the processed information is stored in info_processed_corpora.json.
 
@@ -143,62 +143,62 @@ The main components are:
 
 1. main.py is the entry point of the application. It provides the command-line interface and coordinates the different components of the system.
 
-    It is responsible for:
+It is responsible for:
 
-    loading the processed corpus;
-    starting the scraping and preprocessing pipeline when necessary;
-    providing the main menu;
-    handling user input;
-    calling the appropriate search and analysis functions;
-    updating the processed corpus after re-scraping or re-processing.
+loading the processed corpus;
+starting the scraping and preprocessing pipeline when necessary;
+providing the main menu;
+handling user input;
+calling the appropriate search and analysis functions;
+updating the processed corpus after re-scraping or re-processing.
 
 2. Scraper.py is responsible for corpus collection.
 
-    It reads the URLs from urls.txt, downloads the corresponding webpages, parses their HTML structure using BeautifulSoup, extracts the relevant text and metadata, and stores the collected data in corpus_and_metadata.json.
+It reads the URLs from urls.txt, downloads the corresponding webpages, parses their HTML structure using BeautifulSoup, extracts the relevant text and metadata, and stores the collected data in corpus_and_metadata.json.
 
 3. processing.py implements the preprocessing pipeline.
 
-    It provides functions for:
+It provides functions for:
 
-    loading the processed corpus;
-    cleaning text;
-    sentence segmentation;
-    tokenisation;
-    punctuation filtering;
-    stop-word removal;
-    collecting all tokens from the corpus.
+loading the processed corpus;
+cleaning text;
+sentence segmentation;
+tokenisation;
+punctuation filtering;
+stop-word removal;
+collecting all tokens from the corpus.
 
-    The results of the processing stage are stored in info_processed_corpora.json
+The results of the processing stage are stored in info_processed_corpora.json
 
 4. corpus_search.py contains the corpus search functionality.
 
-    It implements:
+It implements:
 
-    keyword search;
-    pattern-based/regular-expression search;
-    annotation-based search;
-    metadata-based search.
+keyword search;
+pattern-based/regular-expression search;
+annotation-based search;
+metadata-based search.
 
-    Search results are returned together with the relevant metadata and, where appropriate, the matching sentences or annotations.
+Search results are returned together with the relevant metadata and, where appropriate, the matching sentences or annotations.
 
 5. data_analysis.py contains the corpus analysis and linguistic analysis
 functions.
 
-    It implements:
+It implements:
 
-    word frequency analysis;
-    character frequency analysis;
-    unigram analysis;
-    bigram analysis;
-    trigram analysis;
-    collocation analysis;
-    Type-Token Ratio (TTR);
-    concordance generation;
-    KWIC analysis;
-    linguistic annotation;
-    frequency visualisation.
+word frequency analysis;
+character frequency analysis;
+unigram analysis;
+bigram analysis;
+trigram analysis;
+collocation analysis;
+Type-Token Ratio (TTR);
+concordance generation;
+KWIC analysis;
+linguistic annotation;
+frequency visualisation.
 
-    NLTK is used for most corpus and statistical analyses, while spaCy is used for linguistic annotation.
+NLTK is used for most corpus and statistical analyses, while spaCy is used for linguistic annotation.
 
 ## Design Decisions
 
@@ -388,9 +388,9 @@ How the requirements.txt was created:
 
 After activating the virtual environment, run:
 
-```sh
-python main.py
-```
+    ```sh
+    python main.py
+    ```
 
 The program opens a command-line menu with the following options:
 
@@ -402,304 +402,406 @@ The program opens a command-line menu with the following options:
 
 ### 1. Re-scrape corpora
 
-    Select: "1. Re-scrape corpora from urls.txt" to collect the webpages listed in urls.txt again.
+Select: "1. Re-scrape corpora from urls.txt" to collect the webpages listed in urls.txt again.
 
-    The scraper downloads the webpages and extracts:
+The scraper downloads the webpages and extracts:
 
-    the text of each webpage;
-    title;
-    source URL;
-    author;
-    year;
-    date;
-    genre;
-    copyright/license information.
+the text of each webpage;
+title;
+source URL;
+author;
+year;
+date;
+genre;
+copyright/license information.
 
-    The collected data are stored in:
+The collected data are stored in:
 
-    corpus_and_metadata.json
+corpus_and_metadata.json
 
-    After scraping, the corpus is automatically processed so that the newly collected data are immediately available for search and analysis.
+After scraping, the corpus is automatically processed so that the newly collected data are immediately available for search and analysis.
 
 ### 2. Re-process corpora
 
-    Select: 2. Re-Process corpora to process the currently collected corpus again.
+Select: 2. Re-Process corpora to process the currently collected corpus again.
 
-    The preprocessing pipeline includes:
+The preprocessing pipeline includes:
 
-    text cleaning;
-    sentence segmentation;
-    tokenisation;
-    punctuation removal;
-    stop-word removal.
+text cleaning;
+sentence segmentation;
+tokenisation;
+punctuation removal;
+stop-word removal.
 
-    The processed corpus is stored in:
+The processed corpus is stored in:
 
-    info_processed_corpora.json
+info_processed_corpora.json
 
-    The stop words encountered in the corpus are stored in:
+The stop words encountered in the corpus are stored in:
 
-    Stop_words.json
+Stop_words.json
 
 ### 3. Search
 
-    Select:
+Select:
 
-    3. Search
+3. Search
 
-    to access the corpus search functions:
+to access the corpus search functions:
 
-    1. Keyword search
-    2. Pattern-based search
-    3. Annotation-based search
-    4. Metadata-based search
-    #. Go back
-    
-  #### 1. Keyword search
+1. Keyword search
+2. Pattern-based search
+3. Annotation-based search
+4. Metadata-based search
+#. Go back
 
-    Keyword search finds documents containing a specific word and displays the sentences in which the word occurs.
+#### 1. Keyword search
 
-    Example:
+Keyword search finds documents containing a specific word and displays the sentences in which the word occurs.
 
-    Keyword search
+Example:
 
-    Search for keyword: zucchero
+Keyword search
 
-    Example output:
+Search for keyword: zucchero
 
-    Document: Crostatine a forma di Calza della Befana
-    Preparare poca glassa all’acqua, basta un cucchiaio di zucchero a velo.
+Example output:
 
-    Document: Scones bicolore ai lamponi e mirtilli
-    Per prima cosa preparare il colorante naturale, cioè la salsa di lamponi e di mirtilli...
+Document: Crostatine a forma di Calza della Befana
+Preparare poca glassa all’acqua, basta un cucchiaio di zucchero a velo.
 
-    The matching keyword is highlighted in the output to make it easier to identify.
+Document: Scones bicolore ai lamponi e mirtilli
+Per prima cosa preparare il colorante naturale, cioè la salsa di lamponi e di mirtilli...
 
-    Only the relevant sentences are displayed instead of the complete documents.
+The matching keyword is highlighted in the output to make it easier to identify.
 
-  #### 2. Pattern-based search
+Only the relevant sentences are displayed instead of the complete documents.
 
-    Pattern-based search allows the user to search using a regular expression.
+#### 2. Pattern-based search
 
-    Example:
+Pattern-based search allows the user to search using a regular expression.
 
-    Pattern-based search
+Example:
 
-    Search for regular expression: zuccher\w*
+Pattern-based search
 
-    The system returns the documents and sentences matching the specified regular expression.
+Search for regular expression: one\b   
+searching ...
 
-  #### 3. Annotation-based search
+Document: I panini al latte di Martina e un anno di blog
+ 😀 Con tutto che… riguardando la mia prima foto della prima ricette … beh, un piccolissimo moto di soddisfazione me lo concedo.
+ Insomma, si trattava di una specie di zibaldone di ricette, tutte prese in rete, alcune comprensive delle foto.
+ Al momento della creazione di questo zibaldone, avevo salvato il file con il nome della primissima ricetta inserita: sapete come succede con word, vero?
+ Avevo fatto così, e il documento, cioè il mio zibaldone di ricette aveva preso il titolo di “Panettini al latte e miele”, la primissima ricetta salvata in quel file.
+ Quel documento, quel file di ricette intitolato Panettini al latte e miele di cui vi ho appena raccontato, e che conservo ancora nei miei backup, ha una data di creazione che sono andata a spulciare qualche giorno fa e che quando l’ho vista mi ha proprio fatto sorridere: 8 luglio 2007.
+================
 
-    Annotation-based search allows the user to search according to linguistic annotations.
+Document: Insalata di indivia e carote con vinaigrette di zaatar e limone
+ Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata di indivia e carote con vinaigrette di zaatar e limone oggi prende il via su questi schermi una nuova rassegna di ricette.
+ È scrittore, saggista, multi-blogger, esperto di cinema e libri, vero artista della recensione cinematografica e letteraria, con una predilezione per i gialli e per i film di serie B, C, D, E, e soprattutto Z, nonché sopraffino catalogatore di tutta la filmografia “d’ammmòre” (come la chiama lui).
+ Avevo estrapolato una quiche lorraine e una torta al limone da un libro che mi è rimasto nel cuore, e avevo recensito con appassionato interesse il famoso Spaghetti all’assassina della Genisi, così appassionato che avevo scovato un refuso nel libro che l’autrice poi aveva corretto 🙆‍♀️ e che mi aveva per un po’ messo addosso (no, non il refuso, l’appassionato interesse) una voglia irrefrenabile di darmi all’editoria.
+ La mia amata, indifesa suocera, affetta da Alzheimer e quasi completamente sorda, non capiva più le trasmissioni televisive di nessun tipo e genere, perciò già da tempo era venuta meno, per noi e per lei, quella funzione di intrattenimento che la televisione aveva avuto negli anni precedenti il suo crollo.
+ Questi romatichelli – e sono tantissimi, un filone molto più prolifico e diffuso di quanto possa sembrare – si suddividono in sotto-generi (si dice così?).
+================
 
-    The supported annotation types are:
+Document: Hummus di ceci e carote
+ Lo dico spesso ma è la verità, sono proprio felice di partecipare ogni settimana a questa rubrica culinaria perché mi sprona a cucinare, e scrivere, ricette che mai avrei pensato di cucinare, oppure ricette che pur frullandomi in testa per anni mai mi decido a provare, se non… su istigazione!
+ Sì, se da oggi questo blog si arricchisce di un hummus di carote è tutto merito di Light and Tasty, che mi ha ‘obbligata’ a cucinare le carote in un giorno in cui non avevo nessuna intenzione di cucinare le carote!
+ Prima di passare alla ricetta vi lascio una piccola precisazione sulla tahina, ingrediente indispensabile dell’hummus, di qualsiasi tipo.
+ La tahina può essere acquistata già pronta oppure può essere fatta in casa (opzione che vi consiglio perché quella confezionata è – in ottica iposodica – troppo saporita).
+ È un’operazione molto semplice, occorrono solo pochi minuti.
+================
 
-    lemma
-    pos
-    tag
-    morph
+....
 
-    Example:
+Showing first 20 corpora out of the 51 matching. Showing only the first 5 sentences of each corpus.
 
-    Linguistic annotation search
 
-    Type of annotation to search
-    (allowed values are: 'lemma', 'pos', 'tag', 'morph'): pos
 
-    Value of the annotation to search
-    (e.g. if type is pos, search for DET): DET
+#### 3. Annotation-based search
 
-    The system returns tokens whose selected linguistic annotation matches the specified value.
+Annotation-based search allows the user to search according to linguistic annotations.
 
-  #### 4. Metadata-based search
+The supported annotation types are:
 
-    Metadata-based search allows the user to search for documents using one of the available metadata fields:
+lemma
+pos
+tag
+morph
 
-    title
-    source
-    author
-    year
-    genre
-    license
+Example:
 
-    Example:
+Linguistic annotation search
 
-    Metadata to search (title, source, author, year, genre, license): year
-    Enter value for year: 2024
-    searching ...
-    
-    Found 11 corpus/corpora:
-    
-    CORPUS FOUND
-    Title: Insalata di indivia e carote con vinaigrette di zaatar e limone
-    Source: https://blog.giallozafferano.it/catiaincucina/...
-    Author: catiaincucina
-    Year: 2024
-    Genre: Cucina Internazionale
-    License: ...
-    Corpus preview:
-    Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata...
-    
-    For each matching document, the tool displays its metadata and a short preview of the corpus.
+Type of annotation to search
+(allowed values are: 'lemma', 'pos', 'tag', 'morph'): pos
+
+Value of the annotation to search
+(e.g. if type is pos, search for DET): DET
+
+searching ...
+Tokens that match the given annotation:
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 13, 'token': 'una', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Fem|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 35, 'token': 'la', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Fem|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 40, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 46, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 50, 'token': 'il', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Masc|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 55, 'token': 'la', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Fem|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 56, 'token': 'mia', 'lemma': 'mio', 'pos': 'DET', 'tag': 'AP', 'morph': 'Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 62, 'token': 'il', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Masc|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 65, 'token': 'l’', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 72, 'token': 'una', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Fem|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 76, 'token': 'una', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Fem|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 79, 'token': 'la', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Fem|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 92, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 102, 'token': 'una', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Fem|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 113, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 118, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 133, 'token': 'dei', 'lemma': 'di', 'pos': 'DET', 'tag': 'DI', 'morph': 'Gender=Masc|Number=Plur|PronType=Ind'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 143, 'token': 'la', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Fem|Number=Sing|PronType=Art'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 144, 'token': 'mia', 'lemma': 'mio', 'pos': 'DET', 'tag': 'AP', 'morph': 'Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs'}
+
+Document: I panini al latte di Martina e un anno di blog
+{'index': 153, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
+
+Showing first 20 results out of 10135.
+
+#### 4. Metadata-based search
+
+Metadata-based search allows the user to search for documents using one of the available metadata fields:
+
+title
+source
+author
+year
+genre
+license
+
+Example:
+
+Metadata to search (title, source, author, year, genre, license): year
+Enter value for year: 2024
+searching ...
+
+Found 11 corpus/corpora:
+
+CORPUS FOUND
+Title: Insalata di indivia e carote con vinaigrette di zaatar e limone
+Source: https://blog.giallozafferano.it/catiaincucina/...
+Author: catiaincucina
+Year: 2024
+Genre: Cucina Internazionale
+License: ...
+Corpus preview:
+Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata...
+
+For each matching document, the tool displays its metadata and a short preview of the corpus.
 
 ### 4. Data analysis
 
-    Select:
+Select:
 
-    4. Show analysis of data
+4. Show analysis of data
 
-    to access the available analysis functions:
+to access the available analysis functions:
 
-    1. Frequency analysis
-    2. N-gram analysis
-    3. Collocation analysis
-    4. Corpus analysis
-    5. Linguistic annotation
-    #. Go back
-    
-  #### 1. Frequency analysis
+1. Frequency analysis
+2. N-gram analysis
+3. Collocation analysis
+4. Corpus analysis
+5. Linguistic annotation
+#. Go back
 
-    The frequency analysis menu provides:
+#### 1. Frequency analysis
 
-    1. Word's frequency analysis
-    2. Character's frequency analysis
-    #. Go back
+The frequency analysis menu provides:
 
-    For example, the user can check the frequency of a specific word:
+1. Word's frequency analysis
+2. Character's frequency analysis
+#. Go back
 
-  ##### Word's frequency analysis
+For example, the user can check the frequency of a specific word:
 
-    Enter a word to check its frequency: sale
+Word's frequency analysis
 
-    The word 'sale' occurs 385 times in the corpus.
+Enter a word to check its frequency: sale
 
-    The most frequent words can also be visualised using a bar chart.
+The word 'sale' occurs 385 times in the corpus.
 
-  #### 2. N-gram analysis
+The most frequent words can also be visualised using a bar chart.
 
-    The N-gram analysis menu provides:
+#### 2. N-gram analysis
 
-    1. Unigram analysis
-    2. Bigram analysis
-    3. Trigram analysis
-    #. Go back
+The N-gram analysis menu provides:
 
-  ##### Example of bigram analysis:
+1. Unigram analysis
+2. Bigram analysis
+3. Trigram analysis
+#. Go back
 
-    BIGRAM ANALYSIS
-    senza sale: 179
-    sale aggiunto: 111
-    d autore: 103
-    contenuto blog: 102
-    catia cucina: 100
+##### Example of bigram analysis:
 
-    The most frequent bigrams can also be displayed using a bar chart.
+BIGRAM ANALYSIS
+senza sale: 179
+sale aggiunto: 111
+d autore: 103
+contenuto blog: 102
+catia cucina: 100
 
-  #### 3. Collocation analysis
+The most frequent bigrams can also be displayed using a bar chart.
 
-    Collocation analysis calculates association measures for two words.
+#### 3. Collocation analysis
 
-    Example:
+Collocation analysis calculates association measures for two words.
 
-    Collocation analysis
+Example:
 
-    Enter the first word: senza
-    Enter the second word: sale
+Collocation analysis
 
-    The system calculates:
+Enter the first word: senza
+Enter the second word: sale
 
-    Pointwise Mutual Information (PMI);
-    t-score;
-    Dice coefficient;
-    log-likelihood.
+The system calculates:
 
-    Example output:
+Pointwise Mutual Information (PMI);
+t-score;
+Dice coefficient;
+log-likelihood.
 
-    Association scores:
-    PMI: 5.9057
-    t-score: 13.1559
-    Dice coefficient: 0.4754
-    Log-likelihood: 1314.9368
-    
-  #### 4. Corpus analysis
+Example output:
 
-    The corpus analysis menu provides:
+Association scores:
+PMI: 5.9057
+t-score: 13.1559
+Dice coefficient: 0.4754
+Log-likelihood: 1314.9368
 
-    1. Type-Token Ratio (TTR)
-    2. Concordance
-    3. KWIC
-    #. Go back
-    
-  ##### 1. Type-Token Ratio
+#### 4. Corpus analysis
 
-    TTR measures lexical diversity by comparing the number of unique word types with the total number of tokens.
+The corpus analysis menu provides:
 
-    Example:
+1. Type-Token Ratio (TTR)
+2. Concordance
+3. KWIC
+#. Go back
 
-    Type-Token Ratio (TTR)
+##### 1. Type-Token Ratio
 
-    TTR = 0.1234
-    
-  ##### 2. Concordance
+TTR measures lexical diversity by comparing the number of unique word types with the total number of tokens.
 
-    Concordance generation displays occurrences of a specified word together with their surrounding context.
+Example:
 
-    Example:
+Type-Token Ratio (TTR)
 
-    Concordance
+TTR = 0.1234
 
-    Enter a word: uova
-    
-  ##### 3. KWIC
+##### 2. Concordance
 
-    KWIC (Key Word in Context) displays a keyword together with a fixed number of words before and after it.
+Concordance generation displays occurrences of a specified word together with their surrounding context.
 
-    Example:
+Example:
 
-    KWIC
+Concordance
 
-    Enter a word: uova
+Enter a word: uova
 
-    KWIC results for 'uova':
-    colazione salata prim ordine altro | uova | bacon indirizzo email pubblicato
-    senape claudia torta salata tonno | uova | daniela insalata spinaci rucola
+Displaying 8 of 8 matches:
+a colazione salata prim ordine altro uova bacon indirizzo email pubblicato cam
+sa senape claudia torta salata tonno uova daniela insalata spinaci rucola feta
+ lievitato arricchito burro zucchero uova quindi pratica pan brioche suddiviso
+arina teglia circa usata ricetta tre uova tirare pasta sottilmente mano macchi
+ occorre solitamente persone impasto uova consiglio focalizzarvi pesi precisi 
+zionalmente credo venga usata frolla uova burro parità farina pasta frolla cla
+tti veloci magari leggeri cioè senza uova senza burro molto bene trovata domen
+a quando preferisco farla così senza uova servire dopo circa mezzora riposo fr
 
-    The default context window contains five tokens on each side of the keyword.
+##### 3. KWIC
 
-  #### 5. Linguistic annotation
+KWIC (Key Word in Context) displays a keyword together with a fixed number of words before and after it.
 
-    The linguistic annotation function uses a POS-tagging and linguistic annotation model for Italian.
+Example:
 
-    The generated annotations include:
+KWIC
 
-    token;
-    lemma;
-    POS;
-    tag;
-    morphology.
+Enter a word: uova
 
-    To keep the command-line output readable, only the first 30 annotations are displayed, while the total number of annotations is also reported.
+KWIC results for 'uova':
+colazione salata prim ordine altro | uova | bacon indirizzo email pubblicato
+senape claudia torta salata tonno | uova | daniela insalata spinaci rucola
 
-    Example:
-    processing...
-    Total annotations: 100543
-    
-    First 30 annotations:
-    
-    TOKEN       LEMMA        POS    TAG   MORPH
-    
-    Catia       catia        NOUN   S     Gender=Fem|Number=Sing
-    in          in           ADP    E
-    cucina      cucina       NOUN   S     Gender=Fem|Number=Sing
-    ricette     ricetto      ADJ    A     Gender=Fem|Number=Plur
-    senza       senza        ADP    E
-    sale        sale         NOUN   S     Gender=Masc|Number=Sing
-    aggiunto    aggiungere   VERB   V     Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part
-    Oggi        oggi         ADV    B
-    non         non          ADV    BN    PronType=Neg
-    vi          vi           PRON   PC    Clitic=Yes|Number=Plur|Person=2|PronType=Prs
-    parlerò     parlare      VERB   V     Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin
+The default context window contains five tokens on each side of the keyword.
+
+#### 5. Linguistic annotation
+
+The linguistic annotation function uses a POS-tagging and linguistic annotation model for Italian.
+
+The generated annotations include:
+
+token;
+lemma;
+POS;
+tag;
+morphology.
+
+To keep the command-line output readable, only the first 30 annotations are displayed, while the total number of annotations is also reported.
+
+Example:
+processing...
+Total annotations: 100543
+
+First 30 annotations:
+
+TOKEN       LEMMA        POS    TAG   MORPH
+
+Catia       catia        NOUN   S     Gender=Fem|Number=Sing
+in          in           ADP    E
+cucina      cucina       NOUN   S     Gender=Fem|Number=Sing
+ricette     ricetto      ADJ    A     Gender=Fem|Number=Plur
+senza       senza        ADP    E
+sale        sale         NOUN   S     Gender=Masc|Number=Sing
+aggiunto    aggiungere   VERB   V     Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part
+Oggi        oggi         ADV    B
+non         non          ADV    BN    PronType=Neg
+vi          vi           PRON   PC    Clitic=Yes|Number=Plur|Person=2|PronType=Prs
+parlerò     parlare      VERB   V     Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin
 
 
 ## GitHub Repository
