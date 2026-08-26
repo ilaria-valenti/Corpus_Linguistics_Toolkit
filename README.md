@@ -86,11 +86,11 @@ For each webpage, the scraper extracts:
 
 The collected data are stored in `corpus_and_metadata.json`.
 
-2. Corpus Preprocessing
+### 2. Corpus Preprocessing
 
 The raw corpus is processed using NLTK. The preprocessing pipeline consists of the following steps:
 
-1. Text cleaning
+#### 1. Text cleaning
 
     The text is cleaned by:
 
@@ -99,30 +99,29 @@ The raw corpus is processed using NLTK. The preprocessing pipeline consists of t
     removing HTML tags;
     removing URLs.
 
-2. Sentence segmentation
+#### 2. Sentence segmentation
 
     The cleaned text is divided into individual sentences using NLTK's
     sentence tokenizer.
 
-3. Tokenization
+#### 3. Tokenization
 
     The cleaned text is divided into individual tokens using NLTK's word
     tokenizer.
 
-4. Punctuation filtering
+#### 4. Punctuation filtering
 
     Tokens that are not alphabetic are removed from the filtered corpus.
     This removes punctuation and other non-word elements from the data used   for frequency-based analyses.
 
-5. Stop-word removal
+#### 5. Stop-word removal
 
     Italian stop words are removed using NLTK's Italian stop-word list.
 
     The stop words encountered during processing are stored in
     Stop_words.json.
 
-For each document, the processed information is stored in
-info_processed_corpora.json.
+For each document, the processed information is stored in info_processed_corpora.json.
 
 The processed representation contains:
 
@@ -138,8 +137,7 @@ Saving the processed corpus allows the system to reuse the results of the prepro
 
 ## System architecture
 
-The project is organized into separate Python modules, each responsible for a
-specific part of the corpus processing and analysis pipeline.
+The project is organized into separate Python modules, each responsible for a specific part of the corpus processing and analysis pipeline.
 
 The main components are:
 
@@ -156,8 +154,7 @@ The main components are:
 
 2. Scraper.py is responsible for corpus collection.
 
-    It reads the URLs from urls.txt, downloads the corresponding webpages, parses
-    their HTML structure using BeautifulSoup, extracts the relevant text and metadata, and stores the collected data in corpus_and_metadata.json.
+    It reads the URLs from urls.txt, downloads the corresponding webpages, parses their HTML structure using BeautifulSoup, extracts the relevant text and metadata, and stores the collected data in corpus_and_metadata.json.
 
 3. processing.py implements the preprocessing pipeline.
 
@@ -219,8 +216,7 @@ Each module is responsible for a specific part of the toolkit:
 - `main.py` provides the command-line interface and connects the different
   components.
 
-This structure makes the code easier to understand and allows individual
-functions to be modified without changing the whole system.
+This structure makes the code easier to understand and allows individual functions to be modified without changing the whole system.
 
 ### JSON for corpus storage
 
@@ -238,36 +234,23 @@ from the processed data.
 
 ### Preprocessing and reusable processed data
 
-The preprocessing stage is performed separately from corpus analysis. The
-processed corpus is saved to `info_processed_corpora.json`, so the system can
+The preprocessing stage is performed separately from corpus analysis. The processed corpus is saved to `info_processed_corpora.json`, so the system can
 load it directly when it is already available instead of processing the corpus every time the program starts.
 
-If the user explicitly chooses to re-scrape or re-process the corpus, the
-corresponding operation can be performed again.
-
-### Linguistic annotation
-
-spaCy is used for linguistic annotation. The Italian `it_core_news_sm` model
-provides POS tags, lemmas, morphological tags and morphological features.
-
-The annotation is generated from the cleaned corpus, while the results are
-displayed through the command-line interface.
+If the user explicitly chooses to re-scrape or re-process the corpus, the corresponding operation can be performed again.
 
 ### Output limits
 
-Some operations can produce a very large number of results, especially when
-working with a corpus of more than 100,000 tokens. To keep the command-line
-output readable, search results and other potentially large outputs are
-limited when displayed.
+Some operations can produce a very large number of results, especially when working with a corpus of more than 100,000 tokens. To keep the command-line
+output readable, search results and other potentially large outputs are limited when displayed.
 
-The system reports the total number of matching results while displaying only
-a limited number of examples.
+The system reports the total number of matching results while displaying only a limited number of examples.
 
 ### Visualization
 
 Matplotlib is used to provide graphical representations of frequency data.
 Bar charts are used for the most frequent words and bigrams because they make
-differences in frequency easier to compare than a purely textual list.
+differences in frequency easier to compare.
 
 ### Different token representations
 
@@ -278,17 +261,13 @@ The `tokens` field preserves the output of the tokenisation step, while
 `filtered_tokens` contains lowercase alphabetic tokens after punctuation and
 Italian stop-word removal.
 
-Keeping both representations allows different analyses to use the most
-appropriate version of the corpus. For example, frequency and n-gram analyses
-use filtered tokens, while KWIC can use the original tokenised text in order
-to preserve more contextual information.
+Keeping both representations allows different analyses to use the most appropriate version of the corpus. For example, frequency and n-gram analyses
+use filtered tokens, while KWIC can use the original tokenised text in order to preserve more contextual information.
 
 ### Corpus domain selection
 
-The corpus was intentionally collected from a single Italian food blog and
-consists mainly of recipes and cooking-related texts. This choice provides a
-relatively homogeneous thematic context, making it possible to analyse
-recurring vocabulary, expressions and linguistic patterns.
+The corpus was intentionally collected from a single Italian food blog and consists mainly of recipes and cooking-related texts. This choice provides a
+relatively homogeneous thematic context, making it possible to analyse recurring vocabulary, expressions and linguistic patterns.
 
 ## Features
 
@@ -421,7 +400,7 @@ The program opens a command-line menu with the following options:
 4. Show analysis of data
 #. Exit
 
-1. Re-scrape corpora
+### 1. Re-scrape corpora
 
     Select: "1. Re-scrape corpora from urls.txt" to collect the webpages listed in urls.txt again.
 
@@ -442,7 +421,7 @@ The program opens a command-line menu with the following options:
 
     After scraping, the corpus is automatically processed so that the newly collected data are immediately available for search and analysis.
 
-2. Re-process corpora
+### 2. Re-process corpora
 
     Select: 2. Re-Process corpora to process the currently collected corpus again.
 
@@ -462,7 +441,7 @@ The program opens a command-line menu with the following options:
 
     Stop_words.json
 
-3. Search
+### 3. Search
 
     Select:
 
@@ -475,7 +454,8 @@ The program opens a command-line menu with the following options:
     3. Annotation-based search
     4. Metadata-based search
     #. Go back
-    Keyword search
+    
+  #### 1. Keyword search
 
     Keyword search finds documents containing a specific word and displays the sentences in which the word occurs.
 
@@ -497,7 +477,7 @@ The program opens a command-line menu with the following options:
 
     Only the relevant sentences are displayed instead of the complete documents.
 
-    Pattern-based search
+  #### 2. Pattern-based search
 
     Pattern-based search allows the user to search using a regular expression.
 
@@ -509,7 +489,7 @@ The program opens a command-line menu with the following options:
 
     The system returns the documents and sentences matching the specified regular expression.
 
-    Annotation-based search
+  #### 3. Annotation-based search
 
     Annotation-based search allows the user to search according to linguistic annotations.
 
@@ -532,7 +512,7 @@ The program opens a command-line menu with the following options:
 
     The system returns tokens whose selected linguistic annotation matches the specified value.
 
-    Metadata-based search
+  #### 4. Metadata-based search
 
     Metadata-based search allows the user to search for documents using one of the available metadata fields:
 
@@ -546,12 +526,24 @@ The program opens a command-line menu with the following options:
     Example:
 
     Metadata to search (title, source, author, year, genre, license): year
+    Enter value for year: 2024
+    searching ...
+    
+    Found 11 corpus/corpora:
+    
+    CORPUS FOUND
+    Title: Insalata di indivia e carote con vinaigrette di zaatar e limone
+    Source: https://blog.giallozafferano.it/catiaincucina/...
+    Author: catiaincucina
+    Year: 2024
+    Genre: Cucina Internazionale
+    License: ...
+    Corpus preview:
+    Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata...
+    
+    For each matching document, the tool displays its metadata and a short preview of the corpus.
 
-    Enter value for year: 2023
-
-    For each matching document, the system displays all available metadata and a preview containing the first 30 tokens of the corpus.
-
-4. Data analysis
+### 4. Data analysis
 
     Select:
 
@@ -565,7 +557,8 @@ The program opens a command-line menu with the following options:
     4. Corpus analysis
     5. Linguistic annotation
     #. Go back
-    Frequency analysis
+    
+  #### 1. Frequency analysis
 
     The frequency analysis menu provides:
 
@@ -575,7 +568,7 @@ The program opens a command-line menu with the following options:
 
     For example, the user can check the frequency of a specific word:
 
-    Word's frequency analysis
+  ##### Word's frequency analysis
 
     Enter a word to check its frequency: sale
 
@@ -583,7 +576,7 @@ The program opens a command-line menu with the following options:
 
     The most frequent words can also be visualised using a bar chart.
 
-    N-gram analysis
+  #### 2. N-gram analysis
 
     The N-gram analysis menu provides:
 
@@ -592,7 +585,7 @@ The program opens a command-line menu with the following options:
     3. Trigram analysis
     #. Go back
 
-    Example of bigram analysis:
+  ##### Example of bigram analysis:
 
     BIGRAM ANALYSIS
     senza sale: 179
@@ -603,7 +596,7 @@ The program opens a command-line menu with the following options:
 
     The most frequent bigrams can also be displayed using a bar chart.
 
-    Collocation analysis
+  #### 3. Collocation analysis
 
     Collocation analysis calculates association measures for two words.
 
@@ -628,7 +621,8 @@ The program opens a command-line menu with the following options:
     t-score: 13.1559
     Dice coefficient: 0.4754
     Log-likelihood: 1314.9368
-    Corpus analysis
+    
+  #### 4. Corpus analysis
 
     The corpus analysis menu provides:
 
@@ -636,7 +630,8 @@ The program opens a command-line menu with the following options:
     2. Concordance
     3. KWIC
     #. Go back
-    Type-Token Ratio
+    
+  ##### 1. Type-Token Ratio
 
     TTR measures lexical diversity by comparing the number of unique word types with the total number of tokens.
 
@@ -645,7 +640,8 @@ The program opens a command-line menu with the following options:
     Type-Token Ratio (TTR)
 
     TTR = 0.1234
-    Concordance
+    
+  ##### 2. Concordance
 
     Concordance generation displays occurrences of a specified word together with their surrounding context.
 
@@ -654,7 +650,8 @@ The program opens a command-line menu with the following options:
     Concordance
 
     Enter a word: uova
-    KWIC
+    
+  ##### 3. KWIC
 
     KWIC (Key Word in Context) displays a keyword together with a fixed number of words before and after it.
 
@@ -670,7 +667,7 @@ The program opens a command-line menu with the following options:
 
     The default context window contains five tokens on each side of the keyword.
 
-    Linguistic annotation
+  #### 5. Linguistic annotation
 
     The linguistic annotation function uses a POS-tagging and linguistic annotation model for Italian.
 
@@ -684,121 +681,26 @@ The program opens a command-line menu with the following options:
 
     To keep the command-line output readable, only the first 30 annotations are displayed, while the total number of annotations is also reported.
 
-    Result limitations
+    Example:
+    processing...
+    Total annotations: 100543
+    
+    First 30 annotations:
+    
+    TOKEN       LEMMA        POS    TAG   MORPH
+    
+    Catia       catia        NOUN   S     Gender=Fem|Number=Sing
+    in          in           ADP    E
+    cucina      cucina       NOUN   S     Gender=Fem|Number=Sing
+    ricette     ricetto      ADJ    A     Gender=Fem|Number=Plur
+    senza       senza        ADP    E
+    sale        sale         NOUN   S     Gender=Masc|Number=Sing
+    aggiunto    aggiungere   VERB   V     Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part
+    Oggi        oggi         ADV    B
+    non         non          ADV    BN    PronType=Neg
+    vi          vi           PRON   PC    Clitic=Yes|Number=Plur|Person=2|PronType=Prs
+    parlerò     parlare      VERB   V     Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin
 
-    Some operations can return a very large number of results, especially when working with a corpus containing more than 100,000 tokens.
-
-    To keep the command-line interface readable, the program limits the number of displayed results where appropriate.
-
-    When results are limited, the program reports the total number of matching results.
-
-    For example:
-
-    Showing first 20 results out of 51.
-
-## Example commands and Outputs
-
-The following examples illustrate the main functionalities of the corpus tool.
-
-### Corpus Navigation
-
-When the program starts, the user is presented with the main menu:
-
-CORPUS TOOL
-
-1. Re-scrape corpora from urls.txt
-2. Re-Process corpora (tokenize, and cleaning)
-3. Search
-4. Show analysis of data
-#. Exit
-
-Choose an option: ...
-
-### Keyword Search
-
-The keyword search looks for a complete word in the corpus and returns the sentences containing the keyword, together with the corresponding document title.
-
-For example, searching for uova:
-
-Keyword search
-
-Search for keyword: uova
-searching ...
-
-Found 8 matching corpora.
-
-Document: Pizza margherita (e varianti)
-La pizza è sempre la pizza: alta, bassa, con pomodoro o senza io la mangerei anche a colazione :)) Ahaha una colazione salata di prim’ordine, altro che uova e bacon!
-
-Document: Torta a forma di cuore senza stampo
-Ecco a voi le ricette del cuore delle mie colleghe Light and Tasty: ...
-Claudia: Torta salata con tonno e uova ...
-
-Document: Girelle alla cannella glassate (Frosted Cinnamon Rolls)
-Storicamente, il termine bun indicava un impasto lievitato arricchito con burro, zucchero e uova ...
-
-Document: Lasagne al forno
-Noi per una teglia da circa 30×22 come quella usata in questa ricetta facciamo tre uova.
-
-The output is limited to the sentences containing the match rather than displaying the entire document.
-
-### Metadata-based Search
-
-Metadata-based search allows the user to search the corpus according to one of the available metadata fields: title, source, author, year, genre, or license.
-
-Metadata-based search
-
-Metadata to search (title, source, author, year, genre, license): year
-Enter value for year: 2024
-searching ...
-
-Found 11 corpus/corpora:
-
-CORPUS FOUND
-Title: Insalata di indivia e carote con vinaigrette di zaatar e limone
-Source: https://blog.giallozafferano.it/catiaincucina/...
-Author: catiaincucina
-Year: 2024
-Genre: Cucina Internazionale
-License: ...
-Corpus preview:
-Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata...
-
-For each matching document, the tool displays its metadata and a short preview of the corpus.
-
-### Linguistic Annotation
-
-For each token, the system provides:
-
-- token
-- lemma
-- Universal POS tag
-- morphological tag
-- morphological features
-
-For example:
-Linguistic annotation
-
-processing...
-Total annotations: 100543
-
-First 30 annotations:
-
-TOKEN       LEMMA        POS    TAG   MORPH
-
-Catia       catia        NOUN   S     Gender=Fem|Number=Sing
-in          in           ADP    E
-cucina      cucina       NOUN   S     Gender=Fem|Number=Sing
-ricette     ricetto      ADJ    A     Gender=Fem|Number=Plur
-senza       senza        ADP    E
-sale        sale         NOUN   S     Gender=Masc|Number=Sing
-aggiunto    aggiungere   VERB   V     Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part
-Oggi        oggi         ADV    B
-non         non          ADV    BN    PronType=Neg
-vi          vi           PRON   PC    Clitic=Yes|Number=Plur|Person=2|PronType=Prs
-parlerò     parlare      VERB   V     Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin
-
-## Repository Structure
 
 ## GitHub Repository
 
@@ -828,7 +730,7 @@ The repository contains:
 
 During the development of the corpus tool, several challenges were encountered, particularly concerning efficiency, organization, and the integration of the different components.
 
-One of the main challenges was managing large outputs produced by corpus searches and analyses. Some searches can return a large number of results, especially when working with a corpus containing more than 100,000 tokens. The output therefore had to be designed so that it remained useful and readable in the terminal, rather than displaying unnecessarily large amounts of information.
+One of the main challenges was managing large outputs produced by corpus searches and analyses. Some searches can return a large number of results, especially when working with a corpus containing more than 100,000 tokens. The output therefore had to be designed so that it remained useful and readable in the terminal.
 
 Another challenge was optimizing the scraping and processing workflow. Initially, processing the corpus every time the program was started would have been inefficient. To avoid repeating the same operations unnecessarily, the project was designed to save the processed corpus and its associated information in a JSON file. The program can then load the already processed data when it is available, while still providing the option to re-scrape or re-process the corpus when needed.
 
