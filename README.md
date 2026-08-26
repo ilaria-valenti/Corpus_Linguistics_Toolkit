@@ -846,6 +846,7 @@ The repository contains:
 During the development of the corpus tool, several challenges were encountered, particularly concerning efficiency, organization, and the integration of the different components.
 
 One of the main challenges was managing large outputs produced by corpus searches and analyses. Some searches can return a large number of results, especially when working with a corpus containing more than 100,000 tokens. The output therefore had to be designed so that it remained useful and readable in the terminal.
+One of the main challenges was managing large outputs produced by corpus searches and analyses. Some searches can return a large number of results, especially when working with a corpus containing more than 100,000 tokens. The output therefore had to be designed so that it remained useful and readable in the terminal.
 
 Another challenge was optimizing the scraping and processing workflow. Initially, processing the corpus every time the program was started would have been inefficient. To avoid repeating the same operations unnecessarily, the project was designed to save the processed corpus and its associated information in a JSON file. The program can then load the already processed data when it is available, while still providing the option to re-scrape or re-process the corpus when needed.
 
@@ -856,23 +857,6 @@ The project also required several optimization and code organization decisions. 
 Finally, some of the implementation required researching Python libraries and specific programming techniques that were not initially familiar. For example, the os module was used to check whether the processed corpus file already exists before deciding whether the data should be loaded or processed again. This helped make the overall workflow more efficient and automated.
 
 ## License
-
-### Source Code
-
-The source code of this project is released under the MIT License.
-
-### Corpus and Source Data
-
-The corpus data included in this project was collected from the public website *Catia in Cucina*:
-
-https://blog.giallozafferano.it/catiaincucina/
-
-The original texts and images are the property of their respective author, Catia Rastelli, and are protected by copyright. The source website states that its content is available for personal and non-commercial use, provided that the source is cited and linked.
-
-The corpus is included in this project for academic and educational purposes. The original source URL and license information are preserved in the corpus metadata for each document.
-
-The copyright and usage conditions of the original corpus content remain with the original copyright holder and are not affected by the license of the source code.
-
 
 ### Source Code
 
