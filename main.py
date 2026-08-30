@@ -5,6 +5,7 @@ from data_analysis import word_frequency_analysis, plot_word_frequency, linguist
 
 
 
+
 def main():
 
     print("Loading corpus...")
@@ -125,16 +126,16 @@ def main():
                             if not found:
                                 print("No match found.")
                             else:
-                                for result in found[:20]:
-                                    print(f"\nDocument: {result['metadata']['title']}")
+                                for result in found[:5]:
+                                    print(f"\nDocument: {result['metadata']['title']} \n")
 
                                     for sentence in result["sentences"]:
-                                        print(f" {sentence}")
+                                        print(f"{sentence}\n")
 
                                     print("================")
 
-                                if len(found) > 20:
-                                    print(f"\nShowing first 20 corpora out of the {len(found)} matching.")
+                                if len(found) > 5:
+                                    print(f"\nShowing first 5 corpora out of the {len(found)} matching.")
                                     print("===================")
 
                         case "3":
@@ -158,11 +159,11 @@ def main():
                                 print("No token match the given annotation.")
                             else:
                                 print("Tokens that match the given annotation")
-                                for result in found[:20]:
+                                for result in found[:5]:
                                     print(f"\nDocument: {result['metadata']['title']}")
-                                    print(result["annotation_analysis"])
-                                if len(found) > 20:
-                                    print(f"\nShowing first 20 results out of {len(found)}.")
+                                    print_annotation_table(result["annotation_analysis"], 5)
+                                if len(found) > 5:
+                                    print(f"\nShowing first 5 found corpora out of {len(found)}.")
                                     print("========================") 
 
                         case "4":
@@ -343,8 +344,8 @@ def main():
                             annotations = []
 
                             # Get annotations from all corpora using linguistic_annotation function
-                            for element in info_processed_corpora:
-                                corpus_annotations = linguistic_annotation(element["cleaned_text"])
+                            for corpus in info_processed_corpora:
+                                corpus_annotations = linguistic_annotation(corpus["cleaned_text"])
                                 annotations.extend(corpus_annotations)
 
                             if not annotations:
@@ -353,27 +354,30 @@ def main():
                                 print(f"Total annotations: {len(annotations)}")
                                 # Only display the first 30 annotations to keep the output readable
                                 print("\nFirst 30 annotations:\n")
-
-                                # Print the column headers (all aligned to the left with 20 spaces between them)
-                                print(f"{'TOKEN':<20} {'LEMMA':<20} {'POS':<10} {'TAG':<10} {'MORPH'}")
-                                print("==================")
-
-                                # Display at most the first 30 annotated tokens
-                                for annotation in annotations[:30]:
-                                    print(
-                                        f"{annotation['token']:<20} "
-                                        f"{annotation['lemma']:<20} "
-                                        f"{annotation['pos']:<10} "
-                                        f"{annotation['tag']:<10} "
-                                        f"{annotation['morph']}"
-                                    )
-
-                                print("=======================")
-                                print(f"Showing first { len(annotations[:30])} annotations.")
+                                print_annotation_table(annotations, 30)
                         case _:
                             print("Invalid option.")
             case _:
                 print("Invalid option.")
+
+def print_annotation_table(annotations, n_annotations_to_display):
+    # Print the column headers (all aligned to the left with 20 spaces between them)
+    print(f"{'TOKEN':<20} {'LEMMA':<20} {'POS':<10} {'TAG':<10} {'MORPH'}")
+    print("==================")
+
+    # Display at most the first N annotated tokens
+    for annotation in annotations[:n_annotations_to_display]:
+        print(
+            f"{annotation['token']:<20} "
+            f"{annotation['lemma']:<20} "
+            f"{annotation['pos']:<10} "
+            f"{annotation['tag']:<10} "
+            f"{annotation['morph']}"
+        )
+
+    print("=======================")
+    print(f"Showing first { len(annotations[:n_annotations_to_display])} annotations.")
+
 
 
 if __name__ == "__main__":

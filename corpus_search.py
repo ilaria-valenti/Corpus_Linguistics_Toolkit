@@ -30,7 +30,7 @@ def highlight_keyword(sentence, keyword):
     return re.sub(
         #pattern to find
         rf"\b({re.escape(keyword)})\b",
-        #substitute the word with the highlighted version of it 
+        #substitute the word with the highlighted version of it ( \033[1m start bold formatting | \1 keyword captured by the pattern | \033[0m end bold formatting )
         r"\033[1m\1\033[0m",
         sentence,
         flags=re.IGNORECASE
@@ -101,13 +101,15 @@ def annotation_search(annotation, annotationType, info_processed_corpora):
     for corpus in info_processed_corpora:
         #calls the function to perform the analysis
         analysis = linguistic_annotation(corpus["cleaned_text"])
+        found_annotations = []
         for element in analysis:
             #if the element found in the corpus is equal to the one we are searching, append results
             if element[annotationType] == annotation:
-                results.append({
-                    "metadata": corpus["metadata"],
-                    "annotation_analysis": element
-                })
+                found_annotations.append(element)
+        results.append({
+            "metadata": corpus["metadata"],
+            "annotation_analysis": found_annotations
+        })
     return results
 
 

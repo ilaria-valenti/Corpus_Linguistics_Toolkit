@@ -387,17 +387,19 @@ How the requirements.txt was created:
 
 After activating the virtual environment, run:
 
-    ```sh
-    python main.py
-    ```
+  ```sh
+  python main.py
+  ```
 
 The program opens a command-line menu with the following options:
 
+``` text
 1. Re-scrape corpora from urls.txt
 2. Re-process corpora
 3. Search
 4. Show analysis of data
 #. Exit
+```
 
 ### 1. Re-scrape corpora
 
@@ -448,11 +450,13 @@ Select:
 
 to access the corpus search functions:
 
+``` text
 1. Keyword search
 2. Pattern-based search
 3. Annotation-based search
 4. Metadata-based search
 #. Go back
+```
 
 #### 1. Keyword search
 
@@ -460,6 +464,7 @@ Keyword search finds documents containing a specific word and displays the sente
 
 Example:
 
+``` text
 Keyword search
 
 Search for keyword: zucchero
@@ -471,6 +476,7 @@ Preparare poca glassa all’acqua, basta un cucchiaio di zucchero a velo.
 
 Document: Scones bicolore ai lamponi e mirtilli
 Per prima cosa preparare il colorante naturale, cioè la salsa di lamponi e di mirtilli...
+```
 
 The matching keyword is highlighted in the output to make it easier to identify.
 
@@ -482,43 +488,41 @@ Pattern-based search allows the user to search using a regular expression.
 
 Example:
 
+``` text
 Pattern-based search
 
 Search for regular expression: one\b   
 searching ...
+Document: I panini al latte di Martina e un anno di blog 
 
-Document: I panini al latte di Martina e un anno di blog
- 😀 Con tutto che… riguardando la mia prima foto della prima ricette … beh, un piccolissimo moto di soddisfazione me lo concedo.
- Insomma, si trattava di una specie di zibaldone di ricette, tutte prese in rete, alcune comprensive delle foto.
- Al momento della creazione di questo zibaldone, avevo salvato il file con il nome della primissima ricetta inserita: sapete come succede con word, vero?
- Avevo fatto così, e il documento, cioè il mio zibaldone di ricette aveva preso il titolo di “Panettini al latte e miele”, la primissima ricetta salvata in quel file.
- Quel documento, quel file di ricette intitolato Panettini al latte e miele di cui vi ho appena raccontato, e che conservo ancora nei miei backup, ha una data di creazione che sono andata a spulciare qualche giorno fa e che quando l’ho vista mi ha proprio fatto sorridere: 8 luglio 2007.
+😀 Con tutto che… riguardando la mia prima foto della prima ricette … beh, un piccolissimo moto di soddisfazione me lo concedo.
 
-================*
+Insomma, si trattava di una specie di zibaldone di ricette, tutte prese in rete, alcune comprensive delle foto.
 
-Document: Insalata di indivia e carote con vinaigrette di zaatar e limone
- Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata di indivia e carote con vinaigrette di zaatar e limone oggi prende il via su questi schermi una nuova rassegna di ricette.
- È scrittore, saggista, multi-blogger, esperto di cinema e libri, vero artista della recensione cinematografica e letteraria, con una predilezione per i gialli e per i film di serie B, C, D, E, e soprattutto Z, nonché sopraffino catalogatore di tutta la filmografia “d’ammmòre” (come la chiama lui).
- Avevo estrapolato una quiche lorraine e una torta al limone da un libro che mi è rimasto nel cuore, e avevo recensito con appassionato interesse il famoso Spaghetti all’assassina della Genisi, così appassionato che avevo scovato un refuso nel libro che l’autrice poi aveva corretto 🙆‍♀️ e che mi aveva per un po’ messo addosso (no, non il refuso, l’appassionato interesse) una voglia irrefrenabile di darmi all’editoria.
- La mia amata, indifesa suocera, affetta da Alzheimer e quasi completamente sorda, non capiva più le trasmissioni televisive di nessun tipo e genere, perciò già da tempo era venuta meno, per noi e per lei, quella funzione di intrattenimento che la televisione aveva avuto negli anni precedenti il suo crollo.
- Questi romatichelli – e sono tantissimi, un filone molto più prolifico e diffuso di quanto possa sembrare – si suddividono in sotto-generi (si dice così?).
+Al momento della creazione di questo zibaldone, avevo salvato il file con il nome della primissima ricetta inserita: sapete come succede con word, vero?
 
-================*
+Avevo fatto così, e il documento, cioè il mio zibaldone di ricette aveva preso il titolo di “Panettini al latte e miele”, la primissima ricetta salvata in quel file.
 
-Document: Hummus di ceci e carote
- Lo dico spesso ma è la verità, sono proprio felice di partecipare ogni settimana a questa rubrica culinaria perché mi sprona a cucinare, e scrivere, ricette che mai avrei pensato di cucinare, oppure ricette che pur frullandomi in testa per anni mai mi decido a provare, se non… su istigazione!
- Sì, se da oggi questo blog si arricchisce di un hummus di carote è tutto merito di Light and Tasty, che mi ha ‘obbligata’ a cucinare le carote in un giorno in cui non avevo nessuna intenzione di cucinare le carote!
- Prima di passare alla ricetta vi lascio una piccola precisazione sulla tahina, ingrediente indispensabile dell’hummus, di qualsiasi tipo.
- La tahina può essere acquistata già pronta oppure può essere fatta in casa (opzione che vi consiglio perché quella confezionata è – in ottica iposodica – troppo saporita).
- È un’operazione molto semplice, occorrono solo pochi minuti.
+Quel documento, quel file di ricette intitolato Panettini al latte e miele di cui vi ho appena raccontato, e che conservo ancora nei miei backup, ha una data di creazione che sono andata a spulciare qualche giorno fa e che quando l’ho vista mi ha proprio fatto sorridere: 8 luglio 2007.
 
-================*
+================
 
-....
+Document: Insalata di indivia e carote con vinaigrette di zaatar e limone 
 
-Showing first 20 corpora out of the 51 matching. Showing only the first 5 sentences of each corpus.
+Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata di indivia e carote con vinaigrette di zaatar e limone oggi prende il via su questi schermi una nuova rassegna di ricette.
 
+È scrittore, saggista, multi-blogger, esperto di cinema e libri, vero artista della recensione cinematografica e letteraria, con una predilezione per i gialli e per i film di serie B, C, D, E, e soprattutto Z, nonché sopraffino catalogatore di tutta la filmografia “d’ammmòre” (come la chiama lui).
 
+Avevo estrapolato una quiche lorraine e una torta al limone da un libro che mi è rimasto nel cuore, e avevo recensito con appassionato interesse il famoso Spaghetti all’assassina della Genisi, così appassionato che avevo scovato un refuso nel libro che l’autrice poi aveva corretto 🙆‍♀️ e che mi aveva per un po’ messo addosso (no, non il refuso, l’appassionato interesse) una voglia irrefrenabile di darmi all’editoria.
+
+La mia amata, indifesa suocera, affetta da Alzheimer e quasi completamente sorda, non capiva più le trasmissioni televisive di nessun tipo e genere, perciò già da tempo era venuta meno, per noi e per lei, quella funzione di intrattenimento che la televisione aveva avuto negli anni precedenti il suo crollo.
+
+Questi romatichelli – e sono tantissimi, un filone molto più prolifico e diffuso di quanto possa sembrare – si suddividono in sotto-generi (si dice così?).
+
+================
+
+Showing first 5 corpora out of the 51 matching.
+```
 
 #### 3. Annotation-based search
 
@@ -533,6 +537,7 @@ morph
 
 Example:
 
+``` text
 Linguistic annotation search
 
 Type of annotation to search
@@ -542,69 +547,66 @@ Value of the annotation to search
 (e.g. if type is pos, search for DET): DET
 
 searching ...
-Tokens that match the given annotation:
+Tokens that match the given annotation
 
 Document: I panini al latte di Martina e un anno di blog
-{'index': 13, 'token': 'una', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Fem|Number=Sing|PronType=Art'}
+TOKEN                LEMMA                POS        TAG        MORPH
+==================
+una                  uno                  DET        RI         Definite=Ind|Gender=Fem|Number=Sing|PronType=Art
+la                   il                   DET        RD         Definite=Def|Gender=Fem|Number=Sing|PronType=Art
+un                   uno                  DET        RI         Definite=Ind|Gender=Masc|Number=Sing|PronType=Art
+un                   uno                  DET        RI         Definite=Ind|Gender=Masc|Number=Sing|PronType=Art
+il                   il                   DET        RD         Definite=Def|Gender=Masc|Number=Sing|PronType=Art
+=======================
+Showing first 5 annotations.
 
-Document: I panini al latte di Martina e un anno di blog
-{'index': 35, 'token': 'la', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Fem|Number=Sing|PronType=Art'}
+Document: Insalata di indivia e carote con vinaigrette di zaatar e limone
+TOKEN                LEMMA                POS        TAG        MORPH
+==================
+questa               questo               DET        DD         Gender=Fem|Number=Sing|PronType=Dem
+il                   il                   DET        RD         Definite=Def|Gender=Masc|Number=Sing|PronType=Art
+questi               questo               DET        DD         Gender=Masc|Number=Plur|PronType=Dem
+una                  uno                  DET        RI         Definite=Ind|Gender=Fem|Number=Sing|PronType=Art
+Una                  uno                  DET        RI         Definite=Ind|Gender=Fem|Number=Sing|PronType=Art
+=======================
+Showing first 5 annotations.
 
-Document: I panini al latte di Martina e un anno di blog
-{'index': 40, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
+Document: Hummus di ceci e carote
+TOKEN                LEMMA                POS        TAG        MORPH
+==================
+le                   il                   DET        RD         Definite=Def|Gender=Fem|Number=Plur|PronType=Art
+la                   il                   DET        RD         Definite=Def|Gender=Fem|Number=Sing|PronType=Art
+ogni                 ogni                 DET        DI         Number=Sing|PronType=Ind
+questa               questo               DET        DD         Gender=Fem|Number=Sing|PronType=Dem
+l                    L                    DET        RD         Definite=Def|Number=Sing|PronType=Art
+=======================
+Showing first 5 annotations.
 
-Document: I panini al latte di Martina e un anno di blog
-{'index': 46, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
+Document: Involtini di carne al sugo ripieni di uvetta e mandorle
+TOKEN                LEMMA                POS        TAG        MORPH
+==================
+la                   il                   DET        RD         Definite=Def|Gender=Fem|Number=Sing|PronType=Art
+il                   il                   DET        RD         Definite=Def|Gender=Masc|Number=Sing|PronType=Art
+gli                  il                   DET        RD         Definite=Def|Gender=Masc|Number=Plur|PronType=Art
+mia                  mio                  DET        AP         Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs
+il                   il                   DET        RD         Definite=Def|Gender=Masc|Number=Sing|PronType=Art
+=======================
+Showing first 5 annotations.
 
-Document: I panini al latte di Martina e un anno di blog
-{'index': 50, 'token': 'il', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Masc|Number=Sing|PronType=Art'}
+Document: Crostatine a forma di Calza della Befana
+TOKEN                LEMMA                POS        TAG        MORPH
+==================
+Quest’               questo               DET        DD         Number=Sing|PronType=Dem
+la                   il                   DET        RD         Definite=Def|Gender=Fem|Number=Sing|PronType=Art
+le                   il                   DET        RD         Definite=Def|Gender=Fem|Number=Plur|PronType=Art
+la                   il                   DET        RD         Definite=Def|Gender=Fem|Number=Sing|PronType=Art
+nostra               nostro               DET        AP         Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs
+=======================
+Showing first 5 annotations.
 
-Document: I panini al latte di Martina e un anno di blog
-{'index': 55, 'token': 'la', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Fem|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 56, 'token': 'mia', 'lemma': 'mio', 'pos': 'DET', 'tag': 'AP', 'morph': 'Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 62, 'token': 'il', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Masc|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 65, 'token': 'l’', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 72, 'token': 'una', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Fem|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 76, 'token': 'una', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Fem|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 79, 'token': 'la', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Fem|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 92, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 102, 'token': 'una', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Fem|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 113, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 118, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 133, 'token': 'dei', 'lemma': 'di', 'pos': 'DET', 'tag': 'DI', 'morph': 'Gender=Masc|Number=Plur|PronType=Ind'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 143, 'token': 'la', 'lemma': 'il', 'pos': 'DET', 'tag': 'RD', 'morph': 'Definite=Def|Gender=Fem|Number=Sing|PronType=Art'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 144, 'token': 'mia', 'lemma': 'mio', 'pos': 'DET', 'tag': 'AP', 'morph': 'Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs'}
-
-Document: I panini al latte di Martina e un anno di blog
-{'index': 153, 'token': 'un', 'lemma': 'uno', 'pos': 'DET', 'tag': 'RI', 'morph': 'Definite=Ind|Gender=Masc|Number=Sing|PronType=Art'}
-
-Showing first 20 results out of 10135.
+Showing first 5 found corpora out of 51.
+========================
+```
 
 #### 4. Metadata-based search
 
@@ -619,6 +621,7 @@ license
 
 Example:
 
+``` text
 Metadata to search (title, source, author, year, genre, license): year
 Enter value for year: 2024
 searching ...
@@ -634,6 +637,7 @@ Genre: Cucina Internazionale
 License: ...
 Corpus preview:
 Catia in cucina ricette senza sale aggiunto Cari amici, con questa insalata...
+```
 
 For each matching document, the tool displays its metadata and a short preview of the corpus.
 
@@ -645,6 +649,8 @@ Select:
 
 to access the available analysis functions:
 
+``` text
+
 1. Frequency analysis
 2. N-gram analysis
 3. Collocation analysis
@@ -652,21 +658,27 @@ to access the available analysis functions:
 5. Linguistic annotation
 #. Go back
 
+```
+
 #### 1. Frequency analysis
 
 The frequency analysis menu provides:
 
+``` text
 1. Word's frequency analysis
 2. Character's frequency analysis
 #. Go back
+```
 
 For example, the user can check the frequency of a specific word:
 
+``` text
 Word's frequency analysis
 
 Enter a word to check its frequency: sale
 
 The word 'sale' occurs 385 times in the corpus.
+```
 
 The most frequent words can also be visualised using a bar chart.
 
@@ -674,13 +686,16 @@ The most frequent words can also be visualised using a bar chart.
 
 The N-gram analysis menu provides:
 
+``` text
 1. Unigram analysis
 2. Bigram analysis
 3. Trigram analysis
 #. Go back
+```
 
 ##### Example of bigram analysis:
 
+``` text
 BIGRAM ANALYSIS
 
 senza sale: 179,
@@ -688,20 +703,13 @@ sale aggiunto: 111,
 d autore: 103,
 contenuto blog: 102,
 catia cucina: 100
-
+```
 
 The most frequent bigrams can also be displayed using a bar chart.
 
 #### 3. Collocation analysis
 
 Collocation analysis calculates association measures for two words.
-
-Example:
-
-Collocation analysis
-
-Enter the first word: senza
-Enter the second word: sale
 
 The system calculates:
 
@@ -710,6 +718,15 @@ t-score;
 Dice coefficient;
 log-likelihood.
 
+Example:
+
+``` text
+Collocation analysis
+
+Enter the first word: senza
+Enter the second word: sale
+
+
 Example output:
 
 Association scores:
@@ -717,15 +734,18 @@ PMI: 5.9057
 t-score: 13.1559
 Dice coefficient: 0.4754
 Log-likelihood: 1314.9368
+```
 
 #### 4. Corpus analysis
 
 The corpus analysis menu provides:
 
+``` text
 1. Type-Token Ratio (TTR)
 2. Concordance
 3. KWIC
 #. Go back
+```
 
 ##### 1. Type-Token Ratio
 
@@ -733,9 +753,11 @@ TTR measures lexical diversity by comparing the number of unique word types with
 
 Example:
 
+``` text
 Type-Token Ratio (TTR)
 
 TTR = 0.1234
+```
 
 ##### 2. Concordance
 
@@ -743,13 +765,13 @@ Concordance generation displays occurrences of a specified word together with th
 
 Example:
 
+``` text
 Concordance
 
 Enter a word: uova
 
 Displaying 8 of 8 matches:
 
-```text
 a colazione salata prim ordine altro uova bacon indirizzo email pubblicato cam
 sa senape claudia torta salata tonno uova daniela insalata spinaci rucola feta
 lievitato arricchito burro zucchero uova quindi pratica pan brioche suddiviso
@@ -766,13 +788,13 @@ KWIC (Key Word in Context) displays a keyword together with a fixed number of wo
 
 Example:
 
+``` text
 KWIC
 
 Enter a word: uova
 
 KWIC results for 'uova':
 
-```
 colazione salata prim ordine altro | uova | bacon indirizzo email pubblicato
 
 senape claudia torta salata tonno | uova | daniela insalata spinaci rucola
@@ -796,26 +818,47 @@ To keep the command-line output readable, only the first 30 annotations are disp
 
 Example:
 
+``` text
 processing...
-
 Total annotations: 100543
 
 First 30 annotations:
 
-| TOKEN | LEMMA | POS | TAG | MORPH |
-|---|---|---|---|---|
-| Catia | catia | NOUN | S | Gender=Fem\|Number=Sing |
-| in | in | ADP | E | |
-| cucina | cucina | NOUN | S | Gender=Fem\|Number=Sing |
-| ricette | ricetto | ADJ | A | Gender=Fem\|Number=Plur |
-| senza | senza | ADP | E | |
-| sale | sale | NOUN | S | Gender=Masc\|Number=Sing |
-| aggiunto | aggiungere | VERB | V | Gender=Masc\|Number=Sing\|Tense=Past\|VerbForm=Part |
-| Oggi | oggi | ADV | B | |
-| non | non | ADV | BN | PronType=Neg |
-| vi | vi | PRON | PC | Clitic=Yes\|Number=Plur\|Person=2\|PronType=Prs |
-| parlerò | parlare | VERB | V | Mood=Ind\|Number=Sing\|Person=1\|Tense=Fut\|VerbForm=Fin |
-
+TOKEN                LEMMA                POS        TAG        MORPH
+==================
+Catia                catia                NOUN       S          Gender=Fem|Number=Sing
+in                   in                   ADP        E          
+cucina               cucina               NOUN       S          Gender=Fem|Number=Sing
+ricette              ricetto              ADJ        A          Gender=Fem|Number=Plur
+senza                senza                ADP        E          
+sale                 sale                 NOUN       S          Gender=Masc|Number=Sing
+aggiunto             aggiungere           VERB       V          Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part
+Oggi                 oggi                 ADV        B          
+non                  non                  ADV        BN         PronType=Neg
+vi                   vi                   PRON       PC         Clitic=Yes|Number=Plur|Person=2|PronType=Prs
+parlerò              parlare              VERB       V          Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin
+solo                 solo                 ADV        B          
+di                   di                   ADP        E          
+una                  uno                  DET        RI         Definite=Ind|Gender=Fem|Number=Sing|PronType=Art
+storica              storico              ADJ        A          Gender=Fem|Number=Sing
+ricetta              ricetto              ADJ        V          Gender=Fem|Number=Sing
+per                  per                  ADP        E          
+realizzare           realizzare           VERB       V          VerbForm=Inf
+degli                di il                ADP        E_RD       Definite=Def|Gender=Masc|Number=Plur|PronType=Art
+ottimi               ottimo               ADJ        A          Gender=Masc|Number=Plur
+panini               panino               NOUN       S          Gender=Masc|Number=Plur
+al                   a il                 ADP        E_RD       Definite=Def|Gender=Masc|Number=Sing|PronType=Art
+latte                latte                NOUN       S          Gender=Masc|Number=Sing
+.                    .                    PUNCT      FS         
+Vi                   vi                   PRON       PC         Clitic=Yes|Number=Plur|Person=2|PronType=Prs
+racconterò           racconterò           VERB       V          Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin
+anche                anche                ADV        B          
+come                 come                 ADP        E          
+mai                  mai                  ADV        B          
+dei                  di il                ADP        E_RD       Definite=Def|Gender=Masc|Number=Plur|PronType=Art
+=======================
+Showing first 30 annotations.
+```
 
 ## GitHub Repository
 

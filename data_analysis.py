@@ -205,8 +205,11 @@ def collocation_analysis(query_1, query_2, filtered_corpus):
     print(f"Dice coefficient: {dice}")
     print(f"Log-likelihood: {log_likelihood}")
 
+#number of unique words / total words in a corpus 
 def TTR_analysis(tokens):
+    #set only allows words once. no repetition
     types = set(tokens)
+    
     tokens_number = len(tokens)
 
     if tokens_number == 0:
@@ -218,11 +221,15 @@ def kwic_analysis(word, tokens, window=5):
 
     results = []
 
+    #enumerate to keep count of the current token index 
     for i, token in enumerate(tokens):
 
+        #when keyword found
         if token.lower() == word.lower():
 
+            #takes right and left context counting max 5 tokens. Min index is 0  
             left = tokens[max(0, i-window):i]
+            #take 5 tokens after the input word
             right = tokens[i+1:i+window+1]
 
             results.append(
